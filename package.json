@@ -1,0 +1,40 @@
+{
+  "name": "catawatch",
+  "productName": "CataWatch",
+  "version": "1.0.0",
+  "description": "Catawiki Pokémon auction deal monitor",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "@fontsource/outfit": "^5.3.1",
+    "htm": "^3.1.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "author": "CataWatch",
+  "build": {
+    "appId": "local.catawatch",
+    "productName": "CataWatch",
+    "files": [
+      "main/**",
+      "renderer/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "CataWatch-${version}-portable.exe"
+    }
+  }
+}

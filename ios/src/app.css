@@ -1,0 +1,6 @@
+@import '../../node_modules/@fontsource/outfit/latin-300.css';
+@import '../../node_modules/@fontsource/outfit/latin-400.css';
+@import '../../node_modules/@fontsource/outfit/latin-500.css';
+@import '../../node_modules/@fontsource/outfit/latin-600.css';
+@import '../../renderer/styles.css';
+@import './mobile.css';

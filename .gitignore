@@ -1,0 +1,8 @@
+node_modules/
+dist/
+ios/App/web/
+ios/App/build/
+ios/App/*.xcodeproj/
+ios/App/Info.plist
+ios/App/Payload/
+*.ipa

@@ -1,0 +1,94 @@
+/* iPhone layout: same look as the desktop app, rearranged for a narrow touch screen. */
+html.ios, html.ios body { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+html.ios button { -webkit-user-select: none; user-select: none; }
+html.ios .scroller { -webkit-overflow-scrolling: touch; scroll-behavior: auto; }
+html.ios .scroller::-webkit-scrollbar { display: none; }
+
+@media (hover: none) {
+  .tile:hover, .lot:hover { transform: none; box-shadow: none; }
+  .lot.deal:hover { box-shadow: 0 0 0 1.5px rgba(255, 176, 32, .85); }
+  .go:hover { transform: none; }
+  .tile:active, .lot:active { transform: scale(.985); }
+}
+
+@media (max-width: 760px) {
+  /* ----- hero ----- */
+  .hero { padding: 10px 16px 54px; min-height: 0; }
+  .blob .b1 { left: 10%; width: 360px; height: 420px; }
+  .blob .b2 { left: 30%; width: 260px; height: 360px; }
+  .blob .b3 { left: 40%; width: 380px; height: 340px; }
+  .topbar { grid-template-columns: 1fr auto; row-gap: 14px; margin-bottom: 24px; }
+  .topbar .tabs { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .topbar .tabs::-webkit-scrollbar { display: none; }
+  .topbar .tabs .pill { flex: none; height: 36px; padding: 0 16px; }
+  .brand .ibtn { display: none; }
+  .right { gap: 6px; }
+  .status { margin-left: 2px; }
+  .status .txt { display: none; }
+  .status .dot { width: 34px; height: 34px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hero h1 { font-size: 36px; margin-bottom: 16px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .pill { flex: none; }
+  .score { margin: 22px 0 40px; }
+  .score .big .n { font-size: 76px; letter-spacing: -3px; }
+  .gauge { width: 150px; height: 86px; }
+  .gauge .g-lbl { bottom: -32px; }
+  .mini-cards { gap: 10px; }
+  .mcard { padding: 14px; min-height: 104px; }
+  .mcard .money { font-size: 26px; }
+  .tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 8px; scroll-padding: 0 16px; scrollbar-width: none; }
+  .tiles::-webkit-scrollbar { display: none; }
+  .tile { height: 158px; padding: 14px; scroll-snap-align: start; }
+  .tile .pct { font-size: 28px; }
+  .tile .bars { display: none; }
+
+  /* ----- dark panel ----- */
+  .panel { margin-top: -30px; padding: 0 14px calc(40px + env(safe-area-inset-bottom)); min-height: 100vh; }
+  .phead { padding: 22px 0 12px; }
+  .phead-row { gap: 8px; }
+  .phead h2 { font-size: 24px; }
+  .phead .spacer { flex-basis: 100%; height: 0; }
+  .dpill { height: 34px; padding: 0 13px; }
+  .phead .search { flex: 1 1 100%; height: 40px; order: 5; }
+  .phead select.dsel { order: 6; flex: 1; height: 38px; }
+  .phead .phead-row > .dpill:last-child { order: 7; height: 38px; }
+  .search input, .num, .fix input, .sitem input[type=number], .sitem input[type=text], .sitem select, select.dsel { font-size: 16px; }
+  .num { width: 84px; height: 36px; }
+  .filters { gap: 16px; padding: 14px; }
+  .fgroup { width: 100%; }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .lot { border-radius: 22px; min-height: 0; }
+  .lot .thumb { width: 100px; height: 124px; }
+  .star { width: 38px; height: 38px; }
+  .results-wrap, .rtable { display: block; overflow-x: auto; }
+  .rtable .t { max-width: 200px; }
+
+  /* ----- detail drawer → full screen sheet ----- */
+  .drawer { inset: 0; width: 100%; border-radius: 0; animation: sheet .3s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes sheet { from { transform: translateY(30px); opacity: 0; } }
+  .dr-head { flex-wrap: wrap; padding: 14px 16px 12px; }
+  .dr-head > div:first-child { padding-right: 46px; }
+  .dr-head h3 { font-size: 18px; }
+  .dr-head .acts { width: 100%; margin-left: 0; }
+  .dr-head .acts .bpill { flex: 1; justify-content: center; height: 42px; }
+  .dr-head .acts .ibtn { position: absolute; top: 12px; right: 14px; width: 38px; height: 38px; background: rgba(255, 255, 255, .8); }
+  .dr-body { grid-template-columns: 1fr; padding: 4px 12px calc(30px + env(safe-area-inset-bottom)); gap: 12px; -webkit-overflow-scrolling: touch; }
+  .dr-body .col { display: contents; }
+  .dr-body .col > * { order: 10; }
+  .dr-body .col:first-child > :nth-child(1) { order: 1; }   /* photos */
+  .dr-body .col:last-child > :nth-child(1) { order: 2; }    /* is it worth a bid */
+  .dr-body .col:first-child > :nth-child(2) { order: 3; }   /* time left + bid */
+  .pgrid { grid-template-columns: 1fr; gap: 12px; }
+  .countdown b { font-size: 24px; }
+  .bidrow .money { font-size: 38px; }
+  .verdict .big { font-size: 28px; }
+  .hist, .desc { max-height: none; }
+  .condscale button { height: 34px; }
+
+  /* ----- settings → full screen ----- */
+  .modal { inset: 0; top: 0; left: 0; transform: none; width: 100%; max-height: none; height: 100%; border-radius: 0; padding: 18px 16px calc(30px + env(safe-area-inset-bottom)); }
+  .sgrid { grid-template-columns: 1fr; }
+  .toast { bottom: calc(22px + env(safe-area-inset-bottom)); }
+}

@@ -1,0 +1,40 @@
+name: iPhone app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install JS dependencies
+        run: npm ci --ignore-scripts
+      - name: Bundle engine + UI
+        run: node ios/build.js
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios/App && xcodegen generate
+      - name: Build (unsigned)
+        run: |
+          cd ios/App
+          xcodebuild -project CataWatch.xcodeproj -target CataWatch -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -40
+          test -d build/Release-iphoneos/CataWatch.app
+      - name: Package .ipa
+        run: |
+          cd ios/App
+          mkdir -p Payload && cp -R build/Release-iphoneos/CataWatch.app Payload/
+          zip -qry CataWatch.ipa Payload
+          ls -la CataWatch.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CataWatch-ipa
+          path: ios/App/CataWatch.ipa
+          retention-days: 30
